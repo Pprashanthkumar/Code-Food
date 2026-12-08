@@ -1,21 +1,18 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-        int zeroCnt=0;
+        //Store no of zero's
+        int temp=0;
+        for(int val:nums) 
+            if(val==0) temp++; 
+        System.out.println("zeros: "+temp);
+
         int ind=0;
         for(int val:nums){
-            if(val==0){
-                zeroCnt++;
-            }
-            else{
-                nums[ind++]=val;
-            }
+            if(val!=0) nums[ind++]=val;
         }
-        // System.out.println(Arrays.toString(nums));
-        while(zeroCnt>0){
-            nums[ind++]=0;
-            zeroCnt--;
+        for(int i=nums.length-1;i>=nums.length-temp;i--){
+            nums[i]=0;
         }
-
 
         
     }
