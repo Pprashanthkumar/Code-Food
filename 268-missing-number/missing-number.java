@@ -2,10 +2,9 @@ class Solution {
     public int missingNumber(int[] nums) {
         Arrays.sort(nums);
         int n =nums.length;
-        int i=0;
-        for(i=0;i<n;i++){
-            if(nums[i]!=i) return i;
-        }
-        return i;
+        int sum=0;
+        for(int val:nums) sum+=val;
+
+        return (n*(n+1)/2)-sum;
     }
 }
