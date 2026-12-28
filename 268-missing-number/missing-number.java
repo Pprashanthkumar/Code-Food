@@ -1,9 +1,11 @@
 class Solution {
     public int missingNumber(int[] nums) {
-        int n=nums.length;
-        int totalSum=n*(n+1)/2;
-        int arrSum=0;
-        for(int val:nums) arrSum+=val;
-        return totalSum-arrSum;
+        Arrays.sort(nums);
+        int n =nums.length;
+        int i=0;
+        for(i=0;i<n;i++){
+            if(nums[i]!=i) return i;
+        }
+        return i;
     }
 }
